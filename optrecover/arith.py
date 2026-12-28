@@ -1,4 +1,4 @@
-"""Recover arithmetic in the short GCC 13.3 x86-64 examples, without symbols."""
+"""Recover arithmetic in the short GCC 13.3 x86-64 examples, without using names as classification features."""
 from collections import Counter
 from pathlib import Path
 import re

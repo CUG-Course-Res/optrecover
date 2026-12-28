@@ -1,3 +1,4 @@
+.NOTPARALLEL:
 .PHONY: all demo test survey baseline
 
 all: demo test survey
