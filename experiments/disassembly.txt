@@ -1,0 +1,275 @@
+x86_64-linux-gnu
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+GNU objdump (GNU Binutils for Ubuntu) 2.42
+-std=c11 -march=x86-64 -mtune=generic -ffunction-sections
+src/examples.c 6216b402ab0c6f2c5bb20d89b97ec13b3ae0967013f5a7eacb144a47bf73e315
+src/check.c c6a5b54d05cbf5a55a554b94bfc92a3642c665ad5509f047cabde8d2e516f085
+experiments/compare.py e1f7468870e155f33fa7c0d85e1a58674fa03b2bdcd1d2b0f870fb26c654a106
+O0: all six examples passed
+
+build/O0.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.constants:
+
+0000000000000000 <constants>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   rbp
+   5:	48 89 e5             	mov    rbp,rsp
+   8:	c7 45 f8 0a 00 00 00 	mov    DWORD PTR [rbp-0x8],0xa
+   f:	c7 45 fc 14 00 00 00 	mov    DWORD PTR [rbp-0x4],0x14
+  16:	8b 55 f8             	mov    edx,DWORD PTR [rbp-0x8]
+  19:	8b 45 fc             	mov    eax,DWORD PTR [rbp-0x4]
+  1c:	01 d0                	add    eax,edx
+  1e:	5d                   	pop    rbp
+  1f:	c3                   	ret
+
+
+build/O0.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.times10:
+
+0000000000000000 <times10>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   rbp
+   5:	48 89 e5             	mov    rbp,rsp
+   8:	89 7d fc             	mov    DWORD PTR [rbp-0x4],edi
+   b:	8b 55 fc             	mov    edx,DWORD PTR [rbp-0x4]
+   e:	89 d0                	mov    eax,edx
+  10:	c1 e0 02             	shl    eax,0x2
+  13:	01 d0                	add    eax,edx
+  15:	01 c0                	add    eax,eax
+  17:	5d                   	pop    rbp
+  18:	c3                   	ret
+
+
+build/O0.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.unused:
+
+0000000000000000 <unused>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   rbp
+   5:	48 89 e5             	mov    rbp,rsp
+   8:	89 7d ec             	mov    DWORD PTR [rbp-0x14],edi
+   b:	8b 55 ec             	mov    edx,DWORD PTR [rbp-0x14]
+   e:	89 d0                	mov    eax,edx
+  10:	c1 e0 02             	shl    eax,0x2
+  13:	01 d0                	add    eax,edx
+  15:	01 c0                	add    eax,eax
+  17:	89 45 f8             	mov    DWORD PTR [rbp-0x8],eax
+  1a:	8b 45 ec             	mov    eax,DWORD PTR [rbp-0x14]
+  1d:	83 c0 05             	add    eax,0x5
+  20:	89 45 fc             	mov    DWORD PTR [rbp-0x4],eax
+  23:	8b 45 fc             	mov    eax,DWORD PTR [rbp-0x4]
+  26:	5d                   	pop    rbp
+  27:	c3                   	ret
+
+
+build/O0.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.maximum:
+
+0000000000000000 <maximum>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   rbp
+   5:	48 89 e5             	mov    rbp,rsp
+   8:	89 7d fc             	mov    DWORD PTR [rbp-0x4],edi
+   b:	89 75 f8             	mov    DWORD PTR [rbp-0x8],esi
+   e:	8b 45 fc             	mov    eax,DWORD PTR [rbp-0x4]
+  11:	3b 45 f8             	cmp    eax,DWORD PTR [rbp-0x8]
+  14:	7e 05                	jle    1b <maximum+0x1b>
+  16:	8b 45 fc             	mov    eax,DWORD PTR [rbp-0x4]
+  19:	eb 03                	jmp    1e <maximum+0x1e>
+  1b:	8b 45 f8             	mov    eax,DWORD PTR [rbp-0x8]
+  1e:	5d                   	pop    rbp
+  1f:	c3                   	ret
+
+
+build/O0.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.plus1:
+
+0000000000000000 <plus1>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   rbp
+   5:	48 89 e5             	mov    rbp,rsp
+   8:	48 83 ec 08          	sub    rsp,0x8
+   c:	89 7d fc             	mov    DWORD PTR [rbp-0x4],edi
+   f:	8b 45 fc             	mov    eax,DWORD PTR [rbp-0x4]
+  12:	89 c7                	mov    edi,eax
+  14:	e8 00 00 00 00       	call   19 <plus1+0x19>	15: R_X86_64_PC32	.text.square-0x4
+  19:	83 c0 01             	add    eax,0x1
+  1c:	c9                   	leave
+  1d:	c3                   	ret
+
+
+build/O0.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.sum100:
+
+0000000000000000 <sum100>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   rbp
+   5:	48 89 e5             	mov    rbp,rsp
+   8:	c7 45 f8 00 00 00 00 	mov    DWORD PTR [rbp-0x8],0x0
+   f:	c7 45 fc 01 00 00 00 	mov    DWORD PTR [rbp-0x4],0x1
+  16:	eb 0a                	jmp    22 <sum100+0x22>
+  18:	8b 45 fc             	mov    eax,DWORD PTR [rbp-0x4]
+  1b:	01 45 f8             	add    DWORD PTR [rbp-0x8],eax
+  1e:	83 45 fc 01          	add    DWORD PTR [rbp-0x4],0x1
+  22:	83 7d fc 64          	cmp    DWORD PTR [rbp-0x4],0x64
+  26:	7e f0                	jle    18 <sum100+0x18>
+  28:	8b 45 f8             	mov    eax,DWORD PTR [rbp-0x8]
+  2b:	5d                   	pop    rbp
+  2c:	c3                   	ret
+
+O1: all six examples passed
+
+build/O1.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.constants:
+
+0000000000000000 <constants>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	b8 1e 00 00 00       	mov    eax,0x1e
+   9:	c3                   	ret
+
+
+build/O1.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.times10:
+
+0000000000000000 <times10>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	8d 04 bf             	lea    eax,[rdi+rdi*4]
+   7:	01 c0                	add    eax,eax
+   9:	c3                   	ret
+
+
+build/O1.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.unused:
+
+0000000000000000 <unused>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	8d 47 05             	lea    eax,[rdi+0x5]
+   7:	c3                   	ret
+
+
+build/O1.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.maximum:
+
+0000000000000000 <maximum>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	39 f7                	cmp    edi,esi
+   6:	89 f0                	mov    eax,esi
+   8:	0f 4d c7             	cmovge eax,edi
+   b:	c3                   	ret
+
+
+build/O1.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.plus1:
+
+0000000000000000 <plus1>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	0f af ff             	imul   edi,edi
+   7:	8d 47 01             	lea    eax,[rdi+0x1]
+   a:	c3                   	ret
+
+
+build/O1.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.sum100:
+
+0000000000000000 <sum100>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	b8 64 00 00 00       	mov    eax,0x64
+   9:	83 e8 01             	sub    eax,0x1
+   c:	75 fb                	jne    9 <sum100+0x9>
+   e:	b8 ba 13 00 00       	mov    eax,0x13ba
+  13:	c3                   	ret
+
+O2: all six examples passed
+
+build/O2.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.constants:
+
+0000000000000000 <constants>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	b8 1e 00 00 00       	mov    eax,0x1e
+   9:	c3                   	ret
+
+
+build/O2.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.times10:
+
+0000000000000000 <times10>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	8d 04 bf             	lea    eax,[rdi+rdi*4]
+   7:	01 c0                	add    eax,eax
+   9:	c3                   	ret
+
+
+build/O2.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.unused:
+
+0000000000000000 <unused>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	8d 47 05             	lea    eax,[rdi+0x5]
+   7:	c3                   	ret
+
+
+build/O2.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.maximum:
+
+0000000000000000 <maximum>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	39 f7                	cmp    edi,esi
+   6:	89 f0                	mov    eax,esi
+   8:	0f 4d c7             	cmovge eax,edi
+   b:	c3                   	ret
+
+
+build/O2.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.plus1:
+
+0000000000000000 <plus1>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	0f af ff             	imul   edi,edi
+   7:	8d 47 01             	lea    eax,[rdi+0x1]
+   a:	c3                   	ret
+
+
+build/O2.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.sum100:
+
+0000000000000000 <sum100>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	b8 ba 13 00 00       	mov    eax,0x13ba
+   9:	c3                   	ret
