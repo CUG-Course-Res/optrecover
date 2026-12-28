@@ -1,0 +1,152 @@
+{
+  "functions": {
+    "dot_scalar": {
+      "kind": "scalar",
+      "elements_per_iteration": 1,
+      "stride_bytes": 4,
+      "accumulators": {
+        "r8d": [
+          0
+        ]
+      },
+      "tail": "none",
+      "tail_imul_sites": 0,
+      "loop_ranges": [
+        [
+          "0x10",
+          "0x21"
+        ]
+      ],
+      "evidence": [
+        "mov ecx,DWORD PTR [rdi+rax*4]",
+        "imul ecx,DWORD PTR [rsi+rax*4]",
+        "add rax,0x1",
+        "add r8d,ecx",
+        "cmp rdx,rax",
+        "jne 10 <dot_scalar+0x10>"
+      ],
+      "tail_evidence": []
+    },
+    "dot_unrolled": {
+      "kind": "unrolled",
+      "elements_per_iteration": 4,
+      "stride_bytes": 16,
+      "accumulators": {
+        "esi": [
+          0
+        ],
+        "ebx": [
+          4
+        ],
+        "r11d": [
+          8
+        ],
+        "r10d": [
+          12
+        ]
+      },
+      "tail": "scalar_loop",
+      "tail_imul_sites": 1,
+      "loop_ranges": [
+        [
+          "0x38",
+          "0x67"
+        ],
+        [
+          "0x80",
+          "0x91"
+        ]
+      ],
+      "evidence": [
+        "mov ecx,DWORD PTR [rax]",
+        "imul ecx,DWORD PTR [rdx]",
+        "add rax,0x10",
+        "add rdx,0x10",
+        "add esi,ecx",
+        "mov ecx,DWORD PTR [rax-0xc]",
+        "imul ecx,DWORD PTR [rdx-0xc]",
+        "add ebx,ecx",
+        "mov ecx,DWORD PTR [rax-0x8]",
+        "imul ecx,DWORD PTR [rdx-0x8]",
+        "add r11d,ecx",
+        "mov ecx,DWORD PTR [rax-0x4]",
+        "imul ecx,DWORD PTR [rdx-0x4]",
+        "add r10d,ecx",
+        "cmp r12,rax",
+        "jne 38 <dot_unrolled+0x38>"
+      ],
+      "tail_evidence": [
+        "jae 93 <dot_unrolled+0x93>",
+        "imul edx,DWORD PTR [r8+rcx*4]",
+        "jne 80 <dot_unrolled+0x80>"
+      ]
+    },
+    "dot_auto": {
+      "kind": "simd",
+      "elements_per_iteration": 4,
+      "stride_bytes": 16,
+      "accumulators": {
+        "xmm3": [
+          0,
+          4,
+          8,
+          12
+        ]
+      },
+      "tail": "guarded_scalar",
+      "tail_imul_sites": 3,
+      "loop_ranges": [
+        [
+          "0x30",
+          "0x6f"
+        ]
+      ],
+      "evidence": [
+        "movdqu xmm0,XMMWORD PTR [rcx+rax*1]",
+        "movdqu xmm2,XMMWORD PTR [rsi+rax*1]",
+        "movdqu xmm1,XMMWORD PTR [rcx+rax*1]",
+        "movdqu xmm4,XMMWORD PTR [rsi+rax*1]",
+        "add rax,0x10",
+        "psrlq xmm0,0x20",
+        "psrlq xmm2,0x20",
+        "pmuludq xmm1,xmm4",
+        "pmuludq xmm0,xmm2",
+        "pshufd xmm1,xmm1,0x8",
+        "pshufd xmm0,xmm0,0x8",
+        "punpckldq xmm1,xmm0",
+        "paddd xmm3,xmm1",
+        "cmp rax,rdi",
+        "jne 30 <dot_auto+0x30>",
+        "movdqa xmm0,xmm3",
+        "psrldq xmm0,0x8",
+        "paddd xmm3,xmm0",
+        "movdqa xmm0,xmm3",
+        "psrldq xmm0,0x4",
+        "paddd xmm3,xmm0",
+        "movd eax,xmm3"
+      ],
+      "tail_evidence": [
+        "test dl,0x3",
+        "imul r9d,DWORD PTR [rsi+rdi*4]",
+        "jae e2 <dot_auto+0xe2>",
+        "imul r9d,DWORD PTR [rsi+r8*1+0x4]",
+        "jae e2 <dot_auto+0xe2>",
+        "imul edx,DWORD PTR [rcx+r8*1+0x8]"
+      ]
+    }
+  },
+  "counts": {
+    "scalar": 1,
+    "unrolled": 1,
+    "simd": 1,
+    "unknown": 0
+  },
+  "command": "gcc -std=c11 -march=x86-64 -mtune=generic -ffunction-sections -Wall -Wextra -Werror -O3 -c kernels/dot.c -o build/dot.o",
+  "source_sha256": "3573b2bae37f0370f16782a21202db6691b81e1fbf8305be5d9ecb9d6cc300dc",
+  "object_sha256": "c6aa1e611e0540d127289a9cfa35d65f53eb138b9be074f151b75e79a424200e",
+  "checks": "dot: 785 input cases passed for each of 3 implementations",
+  "toolchain": [
+    "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "GNU objdump (GNU Binutils for Ubuntu) 2.42"
+  ]
+}

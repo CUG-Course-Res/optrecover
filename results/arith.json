@@ -1,0 +1,145 @@
+{
+  "functions": {
+    "quotient10": {
+      "kind": "quotient",
+      "evidence": [
+        "endbr64",
+        "mov eax,edi",
+        "mov edx,0xcccccccd",
+        "imul rax,rdx",
+        "shr rax,0x23",
+        "ret"
+      ],
+      "method": "unsigned",
+      "multiplier": "0xcccccccd",
+      "shift": 35,
+      "divisor": 10,
+      "effective_multiplier": 3435973837,
+      "effective_shift": 35,
+      "error": 2
+    },
+    "remainder10": {
+      "kind": "remainder",
+      "evidence": [
+        "endbr64",
+        "mov eax,edi",
+        "mov edx,0xcccccccd",
+        "imul rax,rdx",
+        "shr rax,0x23",
+        "lea edx,[rax+rax*4]",
+        "mov eax,edi",
+        "add edx,edx",
+        "sub eax,edx",
+        "ret"
+      ],
+      "method": "unsigned",
+      "multiplier": "0xcccccccd",
+      "shift": 35,
+      "divisor": 10,
+      "effective_multiplier": 3435973837,
+      "effective_shift": 35,
+      "error": 2
+    },
+    "quotient7": {
+      "kind": "quotient",
+      "evidence": [
+        "endbr64",
+        "mov eax,edi",
+        "imul rax,rax,0x24924925",
+        "shr rax,0x20",
+        "sub edi,eax",
+        "shr edi,1",
+        "add eax,edi",
+        "shr eax,0x2",
+        "ret"
+      ],
+      "method": "corrected",
+      "multiplier": "0x24924925",
+      "shift": 2,
+      "divisor": 7,
+      "effective_multiplier": 4908534053,
+      "effective_shift": 35,
+      "error": 3
+    },
+    "remainder7": {
+      "kind": "remainder",
+      "evidence": [
+        "endbr64",
+        "mov edx,edi",
+        "mov eax,edi",
+        "imul rdx,rdx,0x24924925",
+        "shr rdx,0x20",
+        "sub eax,edx",
+        "shr eax,1",
+        "add eax,edx",
+        "shr eax,0x2",
+        "lea edx,[rax*8+0x0]",
+        "sub edx,eax",
+        "mov eax,edi",
+        "sub eax,edx",
+        "ret"
+      ],
+      "method": "corrected",
+      "multiplier": "0x24924925",
+      "shift": 2,
+      "divisor": 7,
+      "effective_multiplier": 4908534053,
+      "effective_shift": 35,
+      "error": 3
+    },
+    "signed_quotient10": {
+      "kind": "quotient",
+      "evidence": [
+        "endbr64",
+        "movsxd rax,edi",
+        "sar edi,0x1f",
+        "imul rax,rax,0x66666667",
+        "sar rax,0x22",
+        "sub eax,edi",
+        "ret"
+      ],
+      "method": "signed",
+      "multiplier": "0x66666667",
+      "shift": 34,
+      "divisor": 10,
+      "effective_multiplier": 1717986919,
+      "effective_shift": 34,
+      "error": 6
+    },
+    "near10": {
+      "kind": "counterexample",
+      "evidence": [
+        "endbr64",
+        "mov eax,edi",
+        "mov edx,0xccccccce",
+        "imul rax,rdx",
+        "shr rax,0x23",
+        "ret"
+      ],
+      "method": "unsigned",
+      "multiplier": "0xccccccce",
+      "shift": 35,
+      "divisor": 10,
+      "effective_multiplier": 3435973838,
+      "effective_shift": 35,
+      "error": 12,
+      "x": 4294967289,
+      "actual": 429496729,
+      "expected": 429496728
+    }
+  },
+  "counts": {
+    "quotient": 3,
+    "remainder": 2,
+    "counterexample": 1,
+    "unknown": 0
+  },
+  "command": "gcc -std=c11 -march=x86-64 -mtune=generic -ffunction-sections -Wall -Wextra -Werror -O2 -c kernels/arith.c -o build/arith.o",
+  "source_sha256": "75a56f01e6f6ae0a441fa94703f1856de5dda3bb52890b334a1d870aaf83d1a5",
+  "object_sha256": "645ed9efaf0afa86bbf831b59641594bb2706ba19346535144d18c123aa6bc34",
+  "checks": "arith: quotient/remainder and signed boundaries passed; near10 differs from /10 at 4294967289",
+  "toolchain": [
+    "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "GNU objdump (GNU Binutils for Ubuntu) 2.42"
+  ]
+}

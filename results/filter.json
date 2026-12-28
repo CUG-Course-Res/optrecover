@@ -1,0 +1,110 @@
+{
+  "functions": {
+    "box": {
+      "weights": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "divisor": 9,
+      "sum_max": 2295,
+      "multiplier": "0x38e38e39",
+      "shift": 33,
+      "evidence": [
+        "endbr64",
+        "mov rdx,rdi",
+        "sub rdx,rsi",
+        "add rsi,rdi",
+        "movzx eax,BYTE PTR [rdx-0x1]",
+        "movzx ecx,BYTE PTR [rdx]",
+        "movzx edx,BYTE PTR [rdx+0x1]",
+        "add eax,ecx",
+        "add eax,edx",
+        "movzx edx,BYTE PTR [rdi-0x1]",
+        "add eax,edx",
+        "movzx edx,BYTE PTR [rdi]",
+        "add eax,edx",
+        "movzx edx,BYTE PTR [rdi+0x1]",
+        "add eax,edx",
+        "movzx edx,BYTE PTR [rsi-0x1]",
+        "add eax,edx",
+        "movzx edx,BYTE PTR [rsi]",
+        "add eax,edx",
+        "movzx edx,BYTE PTR [rsi+0x1]",
+        "add eax,edx",
+        "imul rax,rax,0x38e38e39",
+        "shr rax,0x21",
+        "ret"
+      ]
+    },
+    "tent": {
+      "weights": [
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          2,
+          4,
+          2
+        ],
+        [
+          1,
+          2,
+          1
+        ]
+      ],
+      "divisor": 16,
+      "sum_max": 4080,
+      "multiplier": "0x1",
+      "shift": 4,
+      "evidence": [
+        "endbr64",
+        "mov rdx,rdi",
+        "sub rdx,rsi",
+        "add rsi,rdi",
+        "movzx ecx,BYTE PTR [rdx]",
+        "movzx eax,BYTE PTR [rdx-0x1]",
+        "movzx edx,BYTE PTR [rdx+0x1]",
+        "lea eax,[rax+rcx*2]",
+        "add eax,edx",
+        "movzx edx,BYTE PTR [rdi-0x1]",
+        "lea eax,[rax+rdx*2]",
+        "movzx edx,BYTE PTR [rdi]",
+        "lea eax,[rax+rdx*4]",
+        "movzx edx,BYTE PTR [rdi+0x1]",
+        "lea eax,[rax+rdx*2]",
+        "movzx edx,BYTE PTR [rsi-0x1]",
+        "add eax,edx",
+        "movzx edx,BYTE PTR [rsi]",
+        "lea eax,[rax+rdx*2]",
+        "movzx edx,BYTE PTR [rsi+0x1]",
+        "add eax,edx",
+        "shr eax,0x4",
+        "ret"
+      ]
+    }
+  },
+  "replayed_pixels": 5880,
+  "command": "gcc -std=c11 -march=x86-64 -mtune=generic -ffunction-sections -Wall -Wextra -Werror -O2 -c kernels/filter.c -o build/filter.o",
+  "source_sha256": "d6e6344fb494732edd695ed56fb78bdc100c609d6ad42d8defd666c708ac6a25",
+  "object_sha256": "f33b73134a356e4471c07208f3a403186e1fc5e6023401e6e4bb550f2961c962",
+  "checks": "filter: 5880 interior pixels, two kernels, two row pitches passed",
+  "toolchain": [
+    "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "GNU objdump (GNU Binutils for Ubuntu) 2.42"
+  ]
+}
