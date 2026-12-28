@@ -41,7 +41,7 @@ def _body(instructions):
         if streams.setdefault(base, step) != step:
             raise ValueError("inconsistent indexing")
         # The scalar unroll can increment both pointers *before* loads 2..4.
-        pos = updates[step[0]] * step[1] + int(disp or 0, 0)
+        pos = updates[step[0]] * step[1] + int(disp or "0", 0)
         return [(base, pos + 4 * i) for i in range(width)]
 
     for ins in instructions:
